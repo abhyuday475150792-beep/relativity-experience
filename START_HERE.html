@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101816">
+  <meta name="description" content="An interactive journey through time dilation: from light clocks and satellites to daily travel and the speed of light.">
+  <title>Relativity — A Matter of Time</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='20' fill='%23101816'/%3E%3Cpath d='M17 60L40 15L63 60M26 43H54' fill='none' stroke='%23d7f5a5' stroke-width='5'/%3E%3C/svg%3E">
+  <style>:root{--bg:#101816;--panel:#17211e;--panel-light:#1c2823;--line:#344239;--text:#f0f1e9;--muted:#a2b0a5;--accent:#d7f5a5;--teal:#7ddbd1;--gold:#f2c77c;--body:'DM Sans',Arial,sans-serif;--display:'Space Grotesk',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button{color:inherit}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:5px}button{border:0}button:disabled,input:disabled{cursor:default;opacity:.55}[hidden]{display:none!important}.site-header{height:86px;padding:0 4.5%;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;font:700 20px var(--display);letter-spacing:1px;gap:12px}.brand-symbol{color:var(--accent);font-size:34px;line-height:1}.brand-sub{font:500 9px var(--body);color:var(--muted);letter-spacing:1.2px;margin-left:16px;border-left:1px solid var(--line);padding-left:22px;max-width:130px;line-height:1.7}.header-note{font-size:9px;letter-spacing:1.4px;color:var(--muted);display:flex;align-items:center;gap:9px}.status-dot{display:inline-block;width:5px;height:5px;border-radius:100%;background:var(--accent);box-shadow:0 0 8px #d7f5a53a}.text-button{background:none;font-size:11px;padding:10px 0;color:var(--muted)}.text-button span{margin-left:15px;color:var(--text)}main{max-width:1600px;margin:auto;padding:0 4.5%}.intro{display:flex;justify-content:space-between;align-items:flex-end;padding:58px 0 48px;gap:40px}.eyebrow{font-size:9px;letter-spacing:1.7px;font-weight:600;color:var(--muted);line-height:1.6}h1{font:500 clamp(44px,5.1vw,78px)/1.04 var(--display);letter-spacing:-3px;margin:20px 0}h1 em,h3 em{font-weight:400;font-family:Georgia,serif;color:var(--accent)}.intro-copy p{color:var(--muted);font-size:14px;line-height:1.65;margin:23px 0 0}.intro-aside{padding-bottom:4px;min-width:285px}.formula-mark{font:400 clamp(17px,1.8vw,25px) Georgia,serif;color:var(--accent);border-top:1px solid var(--line);padding-top:24px}.formula-mark span{padding-left:9px}.intro-aside p{font-size:12px;line-height:1.6;color:var(--muted);margin:17px 0 20px}.jump-link{font-size:9px;letter-spacing:1.5px;display:flex;justify-content:space-between;align-items:center}.jump-link span{font-size:22px;color:var(--accent)}.laboratory{scroll-margin-top:25px}.chapters{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.chapter{background:none;text-align:left;padding:19px 18px 18px;position:relative;display:grid;grid-template-columns:27px auto;gap:5px 7px;border-right:1px solid var(--line)}.chapter:first-child{border-left:1px solid var(--line)}.chapter>span{grid-row:1/3;color:#687b6c;font:400 15px var(--display)}.chapter b{font:500 13px var(--display)}.chapter small{font-size:7px;color:var(--muted);letter-spacing:1.1px}.chapter.active{background:var(--accent);color:var(--bg)}.chapter.active small,.chapter.active>span{color:#415832}.chapter:hover:not(.active){background:var(--panel-light)}.finale-tab>span{color:var(--accent);font-size:21px}.experiment-heading{display:flex;justify-content:space-between;align-items:center;margin-top:36px;gap:20px}.experiment-heading h2{font:500 clamp(22px,2.1vw,31px)/1.2 var(--display);letter-spacing:-.8px;margin:9px 0}.experiment-count{font:400 12px var(--display);color:#657567;white-space:nowrap}.experiment-count span{color:var(--text)}.experiment-description{max-width:740px;font-size:12px;color:var(--muted);line-height:1.7;margin:5px 0 25px}.experiment-grid{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:22px;align-items:start}.visual-column{min-width:0}.viewport{position:relative;border:1px solid var(--line);background:#101b20;overflow:hidden;border-radius:3px}.viewport-bar{position:absolute;top:0;left:0;right:0;z-index:1;display:flex;justify-content:space-between;padding:18px 20px;gap:15px;font-size:7px;letter-spacing:1.1px;color:#b2c7c0}.viewport-bar .status-dot{margin-right:6px;width:4px;height:4px}.viewport canvas{display:block;width:100%;height:358px}.scene-bottom{position:absolute;bottom:14px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;color:#93ada3;font-size:8px;line-height:1.6}.scene-button{font-size:8px;background:#14231ecc;border:1px solid #47604f;border-radius:3px;padding:5px 8px;white-space:nowrap}.clock-comparison{display:grid;grid-template-columns:1fr 20px 1fr;align-items:center;gap:15px;padding:22px 20px;border:1px solid var(--line);border-top:0}.clock-block{display:flex;gap:14px;align-items:center;min-width:0}.clock-block label{display:block;font-size:8px;letter-spacing:1.1px;color:var(--muted);margin-bottom:6px}.clock-block output{display:block;font:400 clamp(17px,1.9vw,26px) var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.8px}.clock-block small{display:block;color:#768d7c;font-size:9px;margin-top:5px}.moving-clock output{color:var(--accent)}.clock-dial{position:relative;width:40px;height:40px;border:1px solid #7a8a7e;border-radius:50%;flex-shrink:0}.clock-dial:before{content:'';position:absolute;top:4px;left:19px;height:3px;width:1px;background:#7a8a7e;box-shadow:0 28px #7a8a7e}.clock-dial:after{content:'';position:absolute;top:19px;left:4px;height:1px;width:3px;background:#7a8a7e;box-shadow:28px 0 #7a8a7e}.clock-dial i{position:absolute;left:18px;top:7px;height:13px;width:2px;background:var(--text);transform-origin:50% 100%;transform:rotate(var(--angle,0deg))}.moving-clock .clock-dial{border-color:#b3d58a}.moving-clock .clock-dial i{background:var(--accent)}.clock-separator{font:400 24px Georgia,serif;color:var(--line)}.transport{display:flex;gap:16px;align-items:center;margin-top:16px;flex-wrap:wrap}.play-button{background:var(--accent);color:var(--bg);border-radius:3px;padding:9px 13px;font-size:11px;min-width:87px}.play-button span{margin-left:5px}.reset-button{background:none;color:var(--muted);font-size:15px;padding:5px 0}.reset-button span{font-size:10px;margin-left:4px}.transport label{margin-left:auto;font-size:7px;letter-spacing:1px;color:var(--muted);display:flex;align-items:center;gap:10px}select{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:3px;max-width:100%;padding:7px 9px;font-size:10px;color-scheme:dark}.simulation-note{font-size:9px;color:#8c9e90;line-height:1.7;margin:15px 0 0}.control-panel{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:21px}.panel-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.panel-top .eyebrow{font-size:8px;letter-spacing:1.2px;color:var(--text)}.live-label{font-size:7px;letter-spacing:1px;color:var(--accent);white-space:nowrap}.velocity-readout{display:flex;align-items:baseline;gap:8px;margin-top:14px;overflow-wrap:anywhere}.velocity-readout output{font:500 45px/1.15 var(--display);letter-spacing:-2px;color:var(--accent)}.velocity-readout span{color:var(--muted);font-size:12px}.velocity-conversions{font:400 9px/1.7 var(--display);color:var(--muted);font-variant-numeric:tabular-nums;min-height:31px;margin:5px 0 15px}.range-heading{display:flex;justify-content:space-between;gap:10px;align-items:center}.range-heading label,.field-label,.altitude-heading label{font-size:7px;letter-spacing:1px;color:var(--muted)}.range-heading select{font-size:8px;padding:5px}.range-ticks{display:flex;justify-content:space-between;font-size:8px;color:var(--muted);margin:3px 0 17px}input[type=range]{display:block;appearance:none;background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--progress,50%),#3b4a3f var(--progress,50%),#3b4a3f 100%);width:100%;height:3px;margin:20px 0 12px;cursor:pointer;border-radius:10px}input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:var(--accent);border:3px solid var(--panel);box-shadow:0 0 0 1px var(--accent);border-radius:100%}input[type=range]::-moz-range-thumb{width:11px;height:11px;background:var(--accent);border:2px solid var(--panel);border-radius:100%}.presets{display:flex;flex-wrap:wrap;gap:5px}.presets button,.orbit-presets button{border:1px solid #3b4c3f;background:transparent;font-size:9px;padding:7px 8px;border-radius:3px;color:var(--muted)}.presets button.active,.presets button:hover,.orbit-presets button:hover{color:var(--accent);border-color:#9eb478;background:#d7f5a50a}.range-notice{font-size:8px;line-height:1.6;color:#a8b599;margin:12px 0}.metric-list{border-top:1px solid var(--line);padding-top:8px;margin-top:14px}.metric-list>div{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;font-size:10px;color:var(--muted)}.metric-list output{font:400 11px var(--display);color:var(--text);text-align:right;overflow-wrap:anywhere}.metric-list i{font-family:Georgia,serif;margin-left:5px}.difference-box{background:#243526;border:1px solid #40513c;padding:15px;margin-top:12px;border-radius:2px}.difference-box label,.forecast>span{display:block;font-size:7px;letter-spacing:1px;color:#b9c7af}.difference-box output{display:block;color:var(--accent);font:500 28px/1.2 var(--display);margin-top:9px;letter-spacing:-.8px}.difference-box p{font-size:9px;line-height:1.6;color:#aec29c;margin:7px 0 0}.forecast{display:flex;flex-direction:column;margin-top:15px;gap:6px}.forecast>span{color:var(--muted);font-size:6px}.forecast>output{font:400 12px var(--display);color:var(--text)}.forecast small{font-size:8px;color:#7e9282;line-height:1.5}#orbit-controls{padding-top:3px}#orbit-mode{display:block;width:100%;margin-top:7px}.altitude-heading{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.altitude-heading output{font-size:10px;color:var(--accent)}.orbit-presets{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.orbit-presets button{font-size:7px;padding:5px}.orbit-status{font-size:9px;color:var(--teal);line-height:1.5}.insight-row{display:grid;grid-template-columns:65px 1fr 220px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;gap:25px;margin-top:32px;align-items:start}.insight-number{color:var(--accent);font:400 19px var(--display)}.insight-copy h3{font:500 17px var(--display);margin:0 0 10px}.insight-copy p{font-size:11px;color:var(--muted);line-height:1.8;max-width:690px;margin:0}.insight-formula{font:400 23px/1.5 Georgia,serif;color:var(--accent);justify-self:end;align-self:center}.chapter-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:25px 0 40px}.chapter-footer>span{font-size:10px;color:var(--muted)}.accent-button{background:var(--accent);color:var(--bg);font-weight:600;border-radius:3px;padding:12px 17px;font-size:10px;line-height:1.6}.accent-button:hover{background:#e4ffc0}.accent-button span{margin-left:25px}.site-footer{max-width:1600px;margin:auto;border-top:1px solid var(--line);padding:25px 4.5%;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:8px;letter-spacing:.7px}.brand-footer{font:600 11px var(--display);color:var(--text)}.brand-footer span{font-size:8px;color:#7e9282;margin-left:8px}.site-footer .text-button{font-size:9px}.limit-warning{display:flex;align-items:center;gap:18px;border:1px solid #8c743f;background:#352e20;padding:23px;margin-top:25px;border-radius:3px}.limit-warning>span{width:29px;height:29px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);border-radius:100%;flex-shrink:0}.limit-warning strong{font-size:10px;letter-spacing:.5px;color:var(--gold)}.limit-warning p{font-size:11px;line-height:1.7;color:#c5bca8;margin:7px 0 0;max-width:650px}.limit-warning .accent-button{margin-left:auto;flex-shrink:0}.final-result{margin-top:30px;border:1px solid #516047;padding:38px;background:radial-gradient(ellipse at 85% 0%,#d7f5a514,transparent 60%),var(--panel)}.final-result h3{font:500 44px/1.1 var(--display);letter-spacing:-1.7px;margin:20px 0 30px}.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:25px 0}.result-stats label{display:block;font-size:8px;letter-spacing:1px;color:var(--muted);line-height:1.6;min-height:25px}.result-stats b{display:block;font:400 24px var(--display);color:var(--accent);margin-top:7px}.result-stats b small{font-size:11px;color:var(--muted)}.final-result>p{font-size:13px;line-height:1.9;max-width:850px;color:#bccbb9;margin:25px 0}.worldline-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}.worldline-grid>div{border-left:2px solid var(--accent);padding-left:17px}.worldline-grid b{display:block;font:500 14px var(--display);margin-bottom:8px}.worldline-grid span{display:block;font-size:11px;line-height:1.7;color:var(--muted)}.final-result .closing-message{font:400 23px/1.5 Georgia,serif;color:var(--accent);margin:30px 0 0;max-width:750px}body[data-part="4"] .viewport{background:#10141e}body[data-part="4"] .viewport canvas{height:390px}body[data-part="4"] .velocity-readout output{font-size:31px;letter-spacing:-1.2px}body[data-part="4"] .experiment-heading h2{color:var(--accent)}body[data-part="4"] .control-panel{background:linear-gradient(150deg,#243025,#17211e)}body[data-part="4"] input[type=range]{height:6px;margin-top:25px}body[data-part="4"] input[type=range]::-webkit-slider-thumb{width:20px;height:20px}dialog{background:var(--panel);color:var(--text);border:1px solid #65775d;border-radius:5px;padding:35px;max-width:600px;width:calc(100% - 32px);max-height:85vh;box-shadow:0 20px 100px #000a}dialog::backdrop{background:#020b0acc;backdrop-filter:blur(8px)}dialog h2{font:500 29px/1.2 var(--display);letter-spacing:-1px;margin:20px 0}dialog p{color:var(--muted);font-size:12px;line-height:1.8}.dialog-close{position:absolute;right:15px;top:10px;font-size:25px;background:none;color:var(--muted)}.dialog-symbol{font:italic 65px Georgia,serif;color:var(--accent);margin-top:20px}.fiction-warning{border:1px solid #78653e;padding:13px;color:var(--gold)}.dialog-actions{display:flex;flex-direction:column;gap:10px;margin-top:23px}.dialog-actions>button{border:1px solid var(--line);background:transparent;border-radius:3px;padding:13px;font-size:11px}.dialog-actions>.accent-button{background:var(--accent)}.source-links{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--accent);margin-top:20px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(100px);opacity:0;transition:transform .25s,opacity .25s;z-index:10;background:var(--accent);color:var(--bg);font-size:11px;padding:14px 22px;border-radius:4px;box-shadow:0 10px 40px #0005;max-width:calc(100% - 30px);line-height:1.6;pointer-events:none}.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+#challenge-slider-slot{border:1px solid var(--line);border-top:0;padding:22px 28px;background:linear-gradient(100deg,#223324,#1a2522)}#challenge-slider-slot .range-heading label{font:500 11px var(--display);letter-spacing:2px;color:var(--accent)}#challenge-slider-slot input[type=range]{height:7px;margin:29px 0 22px}#challenge-slider-slot .range-ticks{margin-bottom:0;font-size:9px}
+@media(min-width:1600px){.site-header{padding-left:max(4.5%,calc((100vw - 1456px)/2));padding-right:max(4.5%,calc((100vw - 1456px)/2))}}
+@media(max-width:1050px){.brand-sub{display:none}.intro-aside{min-width:250px}.experiment-grid{grid-template-columns:minmax(0,1fr) 305px;gap:15px}.control-panel{padding:17px}.viewport canvas{height:340px}.clock-comparison{padding:20px 12px;gap:8px}.clock-block{gap:9px}.clock-dial{display:none}.chapter{padding:17px 12px;grid-template-columns:21px auto}.chapter b{font-size:11px}.chapter small{font-size:6px}.insight-row{grid-template-columns:40px 1fr 180px}.limit-warning{flex-wrap:wrap}.limit-warning .accent-button{margin-left:45px}.result-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){main{padding:0 5%}.site-header{padding:0 5%;height:66px}.header-note{display:none}.brand{font-size:16px}.brand-symbol{font-size:28px}.intro{padding:38px 0;align-items:flex-start;gap:25px}.intro-aside{display:none}h1{font-size:52px;letter-spacing:-2.6px}.intro-copy p{font-size:12px}.eyebrow{font-size:8px}.chapters{grid-template-columns:repeat(5,minmax(94px,1fr));overflow-x:auto;margin-right:-5.55%;padding-right:5.55%}.chapter{display:flex;flex-direction:column;gap:7px;padding:14px 10px;min-height:82px}.chapter>span{font-size:12px}.chapter b{font-size:10px}.chapter small{font-size:5px;letter-spacing:.7px}.experiment-heading{margin-top:28px}.experiment-heading h2{font-size:25px;max-width:330px}.experiment-count{font-size:10px}.experiment-grid{grid-template-columns:1fr;gap:20px}.viewport canvas{height:310px}.viewport-bar{padding:14px;font-size:6px;letter-spacing:.6px}.scene-bottom{left:14px;right:14px;font-size:7px;bottom:10px}.control-panel{padding:23px}.clock-comparison{padding:20px 16px;gap:12px}.clock-dial{display:block;width:34px;height:34px}.clock-dial:before{left:16px;box-shadow:0 22px #7a8a7e}.clock-dial:after{top:16px;box-shadow:22px 0 #7a8a7e}.clock-dial i{left:15px;top:6px;height:11px}.clock-block output{font-size:20px}.clock-block label{font-size:6px}.clock-block small{font-size:8px}.clock-block{gap:10px}.transport label{font-size:6px;gap:5px}.transport select{font-size:8px}.transport{gap:12px}.play-button{min-width:70px}.reset-button span{font-size:8px}.insight-row{grid-template-columns:30px 1fr;gap:15px;padding:23px 0}.insight-formula{grid-column:2;justify-self:start;font-size:20px}.insight-copy h3{font-size:17px}.insight-copy p{font-size:11px}.chapter-footer>span{max-width:130px;line-height:1.6;font-size:8px}.accent-button{font-size:9px;padding:12px}.accent-button span{margin-left:8px}.site-footer{padding:20px 5%;gap:12px;flex-wrap:wrap}.site-footer>span:nth-child(2){font-size:6px}.brand-footer{font-size:9px}.brand-footer span{display:none}.final-result{padding:25px}.final-result h3{font-size:35px}.result-stats{gap:20px}.result-stats b{font-size:19px}.result-stats label{font-size:6px}.worldline-grid{gap:25px;grid-template-columns:1fr}.final-result>p{font-size:12px}.final-result .closing-message{font-size:20px}.limit-warning{padding:18px;gap:12px}.limit-warning>div{flex:1}.limit-warning strong{font-size:9px}.limit-warning p{font-size:10px}.limit-warning .accent-button{margin-left:41px}.velocity-readout output{font-size:48px}body[data-part="4"] .viewport canvas{height:330px}body[data-part="4"] .velocity-readout output{font-size:40px}dialog{padding:27px}dialog h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Relativity home"><span class="brand-symbol">↗</span> RELATIVITY<span class="brand-sub">AN INTERACTIVE FIELD GUIDE</span></a>
+    <span class="header-note"><span class="status-dot"></span> THE UNIVERSE KEEPS ITS OWN TIME</span>
+    <button class="text-button" id="about-open">The physics <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy"><div class="eyebrow">FIVE EXPERIMENTS. ONE EXTRAORDINARY IDEA.</div>
+        <h1 id="page-title">Time is a matter<br>of <em>perspective.</em></h1>
+        <p>Speed up. Watch the clocks drift apart.<br>Discover what happens when you chase light.</p>
+      </div>
+      <div class="intro-aside"><div class="formula-mark">Δτ = Δt <span>√(1 − v²/c²)</span></div><p>The faster you travel through space,<br>the less time you accumulate.</p><a href="#lab" class="jump-link">ENTER THE LAB <span>↓</span></a></div>
+    </section>
+
+    <section class="laboratory" id="lab" aria-label="Relativity laboratory">
+      <nav class="chapters" aria-label="Experiments">
+        <button class="chapter active" data-part="0" aria-current="step"><span>01</span><b>The light clock</b><small>WHERE IT BEGINS</small></button>
+        <button class="chapter" data-part="1"><span>02</span><b>Life in orbit</b><small>ABOVE THE EARTH</small></button>
+        <button class="chapter" data-part="2"><span>03</span><b>Time in flight</b><small>THROUGH THE SKY</small></button>
+        <button class="chapter" data-part="3"><span>04</span><b>The daily drive</b><small>ON YOUR DOORSTEP</small></button>
+        <button class="chapter finale-tab" data-part="4"><span>✧</span><b>Chasing light</b><small>THE FINAL CHALLENGE</small></button>
+      </nav>
+
+      <div class="experiment-heading"><div><div class="eyebrow" id="chapter-kicker">EXPERIMENT 01 / SPECIAL RELATIVITY</div><h2 id="experiment-title">One light beam. Two different clocks.</h2></div><div class="experiment-count"><span id="current-part">01</span> / 05</div></div>
+      <p class="experiment-description" id="experiment-description"></p>
+
+      <div class="experiment-grid">
+        <div class="visual-column">
+          <div class="viewport" id="viewport">
+            <div class="viewport-bar"><span><span class="status-dot"></span> <span id="scene-label">LIGHT-CLOCK OBSERVATORY</span></span><span id="frame-label">REFERENCE: LAB FRAME</span></div>
+            <canvas id="scene" aria-label="Animated comparison of reference-frame and moving-object clocks" role="img"></canvas>
+            <div class="scene-bottom"><span id="scene-scale"></span><button id="motion-toggle" class="scene-button" aria-pressed="false">Reduce motion</button></div>
+          </div>
+
+          <div id="challenge-slider-slot" hidden></div>
+          <div class="clock-comparison" aria-label="Live clock comparison">
+            <div class="clock-block"><div class="clock-dial" id="reference-dial"><i></i></div><div><label id="reference-clock-label">REFERENCE CLOCK</label><output id="reference-time">00:00:00.000</output><small>Coordinate time · Δt</small></div></div>
+            <div class="clock-separator">/</div>
+            <div class="clock-block moving-clock"><div class="clock-dial" id="object-dial"><i></i></div><div><label id="object-clock-label">MOVING CLOCK</label><output id="object-time">00:00:00.000</output><small id="proper-caption">Proper time · Δτ</small></div></div>
+          </div>
+          <div class="transport"><button class="play-button" id="play-toggle" aria-pressed="true">Ⅱ <span>Pause</span></button><button class="reset-button" id="reset-clock" title="Reset this experiment’s clocks">↺ <span>Reset clocks</span></button><label>TIME SCALE <select id="time-scale" aria-label="Simulation time scale"><option value="1">1 second / second</option><option value="60">1 minute / second</option><option value="3600">1 hour / second</option><option value="86400">1 day / second</option></select></label></div>
+          <p class="simulation-note" id="simulation-note"></p>
+        </div>
+
+        <aside class="control-panel" aria-label="Velocity controls">
+          <div class="panel-top"><span class="eyebrow" id="velocity-label">SATELLITE VELOCITY</span><span class="live-label">● LIVE</span></div>
+          <div class="velocity-readout"><output id="speed-main">50</output><span id="speed-unit">% of c</span></div>
+          <div class="velocity-conversions" id="speed-conversions"></div>
+          <div id="velocity-control">
+          <div class="range-heading"><label for="velocity" id="range-velocity-label">VELOCITY</label><select id="speed-range" aria-label="Velocity slider range"><option value="cosmic">Relativistic range</option><option value="everyday">Everyday range</option></select></div>
+          <input type="range" id="velocity" min="0" max="299792458" step="any" value="149896229" aria-label="Satellite velocity">
+          <div class="range-ticks"><span id="slider-min">0</span><span id="slider-max">c · locked boundary</span></div>
+          </div>
+          <div id="orbit-controls" hidden>
+            <label class="field-label" for="orbit-mode">ORBIT MODEL</label><select id="orbit-mode"><option value="circular">Valid circular orbit</option><option value="artificial">Artificial velocity · thought experiment</option></select>
+            <div class="altitude-heading"><label for="altitude">ALTITUDE</label><output id="altitude-readout">400 km</output></div><input type="range" id="altitude" min="160" max="100000" step="1" value="400">
+            <div class="orbit-presets"><button data-altitude="400">ISS altitude</button><button data-altitude="20200">GPS altitude</button><button data-altitude="35786">Geostationary altitude</button></div><p class="orbit-status" id="orbit-status"></p>
+          </div>
+          <div class="presets" id="presets" aria-label="Speed presets"></div>
+          <p class="range-notice" id="range-notice"></p>
+          <div class="metric-list">
+            <div><span>Speed of light</span><output id="beta-metric"></output></div>
+            <div><span>Lorentz factor <i>γ</i></span><output id="gamma-metric"></output></div>
+            <div><span>Clock rate <i>1/γ</i></span><output id="rate-metric"></output></div>
+            <div class="mass-metric" hidden><span>Rest mass</span><output id="mass-metric">1,000 kg</output></div>
+            <div class="mass-metric" hidden><span>Kinetic energy</span><output id="energy-metric"></output></div>
+          </div>
+          <div class="difference-box"><label id="difference-label">ACCUMULATED TIME DIFFERENCE</label><output id="time-difference"></output><p id="slower-label"></p></div>
+          <div class="forecast"><span>IF HELD FOR ONE REFERENCE DAY</span><output id="daily-difference"></output><small id="history-note">Live total integrates every speed you select.</small></div>
+        </aside>
+      </div>
+
+      <div class="limit-warning" id="limit-warning" hidden><span>!</span><div><strong>WARNING: THE SPEED OF LIGHT IS THE UNIVERSAL SPEED LIMIT.</strong><p>A spacecraft with nonzero rest mass can approach c, but cannot reach it. The energy required grows without bound.</p></div><button class="accent-button" id="permission-open">Test the final boundary ↗</button></div>
+
+      <section class="final-result" id="final-result" hidden aria-label="Massless limit result">
+        <div class="eyebrow">THE MASSLESS LIMIT / A FICTIONAL EDUCATIONAL TRANSFORMATION</div><h3>The clock gives way<br>to a <em>null worldline.</em></h3>
+        <div class="result-stats"><div><label>SPEED</label><b>299,792,458 <small>m/s</small></b></div><div><label>REST MASS</label><b>0 <small>kg</small></b></div><div><label>VELOCITY</label><b>100% <small>of c</small></b></div><div><label>PROPER TIME ALONG A LIGHTLIKE PATH</label><b>ZERO</b></div></div>
+        <p>“A photon travels at the speed of light. Along a lightlike path, the proper time interval is zero. However, a photon does not have a valid rest frame, so it is incorrect to say that a photon experiences time from its own perspective.”</p>
+        <div class="worldline-grid"><div><b>Massive spacecraft</b><span>Cannot reach c. Their timelike paths accumulate proper time.</span></div><div><b>Massless particles</b><span>Travel at c in vacuum. Light follows a null worldline with zero proper time.</span></div></div>
+        <p class="closing-message">You can approach the speed of light. You can never reach it with mass. And for light, the journey has zero proper time.</p>
+      </section>
+
+      <div class="insight-row"><div class="insight-number" id="insight-number">01 /</div><div class="insight-copy"><h3 id="insight-title"></h3><p id="insight-text"></p></div><div class="insight-formula" id="insight-formula"></div></div>
+      <div class="chapter-footer"><span id="chapter-footer-copy">The same physics. A different scale.</span><button class="accent-button" id="next-chapter">Next: Life in orbit <span>↗</span></button><button class="accent-button" id="replay" hidden>REPLAY THE ENTIRE RELATIVITY EXPERIENCE ↺</button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span class="brand-footer">RELATIVITY <span>/ A MATTER OF TIME</span></span><span>c = 299,792,458 m/s · ALWAYS IN VACUUM</span><button class="text-button" id="about-footer">Model & sources ↗</button></footer>
+
+  <dialog id="permission-dialog"><button class="dialog-close" aria-label="Close permission experiment">×</button><div class="eyebrow">THE FINAL BOUNDARY</div><div class="dialog-symbol">c</div><h2>Do you want to reduce the spacecraft's rest mass to ZERO?</h2><p class="fiction-warning">This is a hypothetical transformation, not a physically possible way to turn a spacecraft into a photon.</p><p>Choosing YES replaces the spacecraft with an idealized massless beam. It does not create a photon rest frame or an onboard photon clock.</p><div class="dialog-actions"><button id="keep-mass">NO — Keep the spacecraft massive</button><button class="accent-button" id="go-massless">YES — Explore the massless limit</button></div></dialog>
+
+  <dialog id="about-dialog"><button class="dialog-close" aria-label="Close physics notes">×</button><div class="eyebrow">UNDER THE HOOD</div><h2>A precise model.<br>A simplified universe.</h2><p>All clock comparisons use special relativity relative to the named laboratory frame: γ = 1/√(1 − v²/c²), dτ = dt/γ. When you change speed, proper time is integrated over the speed history. Changing a slider does not rewrite the past.</p><p>For tiny speeds, the time deficit is evaluated as β²/(1 + √(1 − β²)) to avoid cancellation. Near c, √((1 − β)(1 + β)) stays stable. Massive speed is capped at 99.999999% of c. The photon state uses a separate null-path model; no Lorentz factor is evaluated at c.</p><p>Circular orbits use v = √(GM/r) with Earth's μ = 3.986004418 × 10¹⁴ m³/s² and mean radius 6,371 km. Gravity determines the orbit, but gravitational time dilation, Earth rotation, atmosphere, propulsion, and acceleration transients are excluded. This is not a GPS correction or a complete flight model.</p><p>Scenes are schematic, with their spatial and time scales stated. Repeating tracks wrap at the edge. Clock-hand rates and numerical results are never amplified relative to one another. At everyday speeds, the clock hands appear synchronized because the difference is truly tiny.</p><p>In the final fictional transformation, the original spacecraft history ends. The zero display applies only to the new lightlike segment, not the earlier massive journey. Light has no rest frame or subjective clock.</p><div class="source-links"><a href="https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation" target="_blank" rel="noopener">OpenStax · Time dilation ↗</a><a href="https://pwg.gsfc.nasa.gov/stargaze/Lkepl3rd.htm" target="_blank" rel="noopener">NASA · Circular orbits ↗</a></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module">
+// All velocities are measured relative to the selected scene's laboratory frame.
+const C = 299792458;
+const MU = 3.986004418e14;
+const EARTH_RADIUS = 6371000;
+const MAX_BETA = 1 - 1e-8;
+const MAX_SPEED = C * MAX_BETA;
+
+function relativity(speed) {
+  if (!Number.isFinite(speed) || speed < 0 || speed >= C) {
+    throw new RangeError('A massive clock requires a finite speed 0 ≤ v < c.');
+  }
+  const beta = speed / C;
+  const rate = Math.sqrt((1 - beta) * (1 + beta));
+  // Rationalization avoids losing tiny differences when sqrt(1-β²) rounds to 1.
+  const deficit = beta * beta / (1 + rate);
+  const gammaExcess = deficit / rate;
+  return { beta, rate, deficit, gamma: 1 / rate, gammaExcess };
+}
+
+function circularSpeed(altitudeKm) {
+  if (!Number.isFinite(altitudeKm) || altitudeKm < 0) throw new RangeError('Invalid altitude.');
+  return Math.sqrt(MU / (EARTH_RADIUS + altitudeKm * 1000));
+}
+
+function circularAltitude(speed) {
+  if (!Number.isFinite(speed) || speed <= 0) throw new RangeError('Invalid orbital speed.');
+  return (MU / (speed * speed) - EARTH_RADIUS) / 1000;
+}
+
+function orbitalPeriod(altitudeKm) {
+  return 2 * Math.PI * (EARTH_RADIUS + altitudeKm * 1000) / circularSpeed(altitudeKm);
+}
+
+function newClock() {
+  return { reference: 0, lag: 0, lagCorrection: 0, proper: 0, properCorrection: 0, nullElapsed: 0 };
+}
+
+function compensatedAdd(clock, field, correction, increment) {
+  const y = increment - clock[correction];
+  const total = clock[field] + y;
+  clock[correction] = (total - clock[field]) - y;
+  clock[field] = total;
+}
+
+function advance(clock, dt, speed, massless = false) {
+  if (!Number.isFinite(dt) || dt < 0) throw new RangeError('Invalid time step.');
+  clock.reference += dt;
+  if (massless) {
+    // No photon rest frame or Lorentz factor is evaluated here.
+    clock.nullElapsed += dt;
+    return;
+  }
+  const f = relativity(speed);
+  compensatedAdd(clock, 'lag', 'lagCorrection', dt * f.deficit);
+  compensatedAdd(clock, 'proper', 'properCorrection', dt * f.rate);
+}
+
+
+const $ = id => document.getElementById(id);
+const parts = [
+  { title:'One light beam. Two different clocks.', description:'A pulse bounces between two mirrors. Give its satellite a horizontal velocity and compare the moving light clock with the laboratory clock.', label:'LIGHT-CLOCK OBSERVATORY', frame:'LAB FRAME', object:'SATELLITE VELOCITY', defaultSpeed:C*.5, range:'cosmic', scale:1, everydayMax:30000/3.6, note:'Special relativity only. Mirrors are 0.5 light-seconds apart. The pulse follows the same proper-time rate as the moving clock; its total laboratory-frame speed remains c. Horizontal and vertical distances share one spatial scale. The track repeats at the viewport boundary.', insight:'The longer path takes longer.', explanation:'In the laboratory frame, the moving light pulse takes a diagonal path between the mirrors. Light still moves at c, so each bounce takes more laboratory time. The moving clock accumulates less proper time. At everyday speeds the difference is real, but almost impossible to see.', formula:'Δτ = Δt / γ', next:'Life in orbit' },
+  { title:'The Earth turns. The clocks disagree.', description:'Explore a satellite’s motion around Earth. In circular-orbit mode, speed and altitude are linked by gravity. Switch to artificial velocity to explore a different thought experiment.', label:'ORBITAL OBSERVATORY', frame:'EARTH-CENTRED INERTIAL', object:'SATELLITE VELOCITY', defaultSpeed:circularSpeed(400), range:'everyday', scale:60, everydayMax:40000/3.6, note:'Newtonian circular-orbit kinematics + special-relativistic clock rates. The reference is an ideal Earth-centred inertial coordinate clock, not a physical Earth-surface clock. Gravitational time dilation and Earth rotation are excluded, so this is not a GPS time-correction model.', insight:'A circular orbit chooses its own speed.', explanation:'At a fixed altitude there is one circular-orbit speed in this model. Changing the speed slider changes the corresponding altitude. Artificial-velocity mode uses a straight, schematic flyby and makes no claim to a free circular orbit. Real satellite clocks also respond to gravity.', formula:'v = √(GM / r)', next:'Time in flight' },
+  { title:'Your flight arrives a little younger.', description:'Choose a commercial jet or a fighter, adjust its speed, and measure the tiny amount of proper time it loses relative to an ideal stationary ground-frame clock.', label:'FLIGHT OBSERVATORY', frame:'IDEAL GROUND LAB', object:'AIRCRAFT CRUISING SPEED', defaultSpeed:880/3.6, range:'everyday', scale:3600, everydayMax:3000/3.6, note:'An ideal constant-speed flight in a flat-spacetime ground laboratory. Altitude, gravity, Earth rotation, and takeoff are excluded. The 8,000 km track wraps at the edge. Both clock displays use the same selected simulation time scale.', insight:'Tiny does not mean zero.', explanation:'At 880 km/h, a full reference day of continuous flight loses about 28.7 nanoseconds to the speed effect alone. The analog clocks appear synchronized because that difference is truly tiny. Choose a longer time scale to accumulate a measurable difference, or a relativistic preset for an explicitly fictional aircraft.', formula:'Δt − Δτ', next:'The daily drive' },
+  { title:'Even the morning commute counts.', description:'Drive at an ordinary road speed and see just how small relativity can be. The mathematics is the same as in space; the scale of the result is very different.', label:'COMMUTE OBSERVATORY', frame:'IDEAL ROAD LAB', object:'CAR COMMUTING SPEED', defaultSpeed:50/3.6, range:'everyday', scale:3600, everydayMax:200/3.6, note:'An ideal constant-speed journey relative to a stationary road laboratory. Gravity, Earth rotation, stops, and acceleration transients are excluded. The schematic 200 km road repeats at the boundary. The one-day figure assumes continuous driving at the selected speed.', insight:'Relativity is already in your routine.', explanation:'A moving car accumulates less proper time than an ideal clock stationary in the road frame. At 50 km/h the deficit is about 3.86 picoseconds per hour. It is far too small to notice, but a cancellation-resistant calculation can still preserve it.', formula:'dτ = dt √(1 − β²)', next:'Chasing light' },
+  { title:'Can you make a spacecraft reach c?', description:'One last experiment. Push a 1,000 kg spacecraft toward the universal speed limit. Watch its time slow down, then confront the boundary that mass cannot cross.', label:'DEEP-SPACE TEST RANGE', frame:'IDEAL EARTH INERTIAL', object:'SPACECRAFT VELOCITY', defaultSpeed:C*.9, range:'cosmic', scale:1, everydayMax:C, note:'A fictional spacecraft acceleration experiment in flat spacetime. Rest mass stays 1,000 kg until you explicitly choose the hypothetical massless transformation. The 6 light-second track wraps at the edge. Earth is a reference-frame marker; gravitational effects are excluded.', insight:'Closer forever. Never across.', explanation:'As a massive spacecraft approaches c, its Lorentz factor and required kinetic energy grow without bound. Reducing its rest mass to zero is not a physical shortcut: the final permission experiment deliberately replaces it with a different, idealized null-path model.', formula:'K = (γ − 1)mc²', next:'' },
+];
+
+function makeState(p) { return { speed:p.defaultSpeed, range:p.range, scale:p.scale, clock:newClock(), distance:0, angle:0, running:true, massless:false, altitude:400, orbitMode:'circular', reachedBoundary:false, trail:[], lastTrailX:null }; }
+let states=parts.map(makeState), active=0, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let previous=performance.now(), lastPaint=0, toastTimer;
+const canvas=$('scene'), ctx=canvas.getContext('2d');
+const number = (n, digits=3) => n.toLocaleString('en-US',{maximumFractionDigits:digits});
+function scientific(n, digits=3) { return n.toExponential(digits).replace('e-','e−').replace('e+','e+'); }
+function precise(n) { if(n===0)return '0'; if(Math.abs(n)<.00001)return scientific(n,3); return number(n,Math.abs(n)<1?9:6); }
+function timeAmount(s) {
+  if(s===0)return '0 s';
+  const units=[[86400,'days'],[3600,'h'],[60,'min'],[1,'s'],[1e-3,'ms'],[1e-6,'μs'],[1e-9,'ns'],[1e-12,'ps'],[1e-15,'fs']];
+  for(const [unit,label] of units) if(Math.abs(s)>=unit) return `${number(s/unit,3)} ${label}`;
+  return `${scientific(s,3)} s`;
+}
+function clockTime(t) {
+  const days=Math.floor(t/86400), hours=Math.floor(t/3600)%24, minutes=Math.floor(t/60)%60, seconds=t%60;
+  return `${days?days+'d ':''}${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${seconds.toFixed(3).padStart(6,'0')}`;
+}
+function gammaText(f) { return f.gammaExcess>0&&f.gammaExcess<1e-5 ? `1 + ${scientific(f.gammaExcess)}` : number(f.gamma,7); }
+function rateText(f) { return f.deficit>0&&f.deficit<1e-5 ? `1 − ${scientific(f.deficit)}` : number(f.rate,9); }
+function notify(message) { $('toast').textContent=message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4800); }
+function rangeFill(el) { const pct=(Number(el.value)-Number(el.min))/(Number(el.max)-Number(el.min))*100;el.style.setProperty('--progress',`${pct}%`); }
+function flush(now=performance.now()) {
+  const dt=Math.max(0,Math.min((now-previous)/1000,1)); previous=now;
+  const s=states[active];
+  if(!s.running||document.hidden)return;
+  const simDt=dt*s.scale;
+  advance(s.clock,simDt,s.speed,s.massless);
+  s.distance+=(s.massless?C:s.speed)*simDt;
+  if(active===1&&s.orbitMode==='circular')s.angle=(s.angle+s.speed/(EARTH_RADIUS+s.altitude*1000)*simDt)%(2*Math.PI);
+}
+
+function presetSpecs() {
+  if(active===4) return [['10% c',C*.1],['50% c',C*.5],['90% c',C*.9],['99% c',C*.99],['99.9% c',C*.999],['99.99% c',C*.9999]];
+  return [['Walking',5/3.6],['Car',50/3.6],['Jet',880/3.6],['Fighter',2450/3.6],['Orbital',circularSpeed(states[1].altitude)],['10% c',C*.1],['50% c',C*.5],['90% c',C*.9],['99% c',C*.99],['99.9% c',C*.999]];
+}
+function updatePresets() {
+  $('presets').replaceChildren(...presetSpecs().map(([label,speed])=>{
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.speed=speed;
+    b.title=`${number(speed*3.6,2)} km/h · ${number(speed,3)} m/s`;
+    b.setAttribute('aria-label',`${label}: ${number(speed*3.6,2)} kilometres per hour`);
+    b.disabled=states[active].massless;
+    b.addEventListener('click',()=>{if(active===1&&label==='Orbital')setAltitude(states[1].altitude);else setSpeed(speed,{preset:true});});return b;
+  }));
+}
+function setupSlider() {
+  const s=states[active], p=parts[active], slider=$('velocity'), circular=active===1&&s.orbitMode==='circular';
+  slider.disabled=s.massless;
+  $('speed-range').hidden=circular||active===4;
+  $('speed-range').value=s.range;
+  if(circular){slider.min=circularSpeed(100000);slider.max=circularSpeed(160);$('slider-min').textContent=`${number(Number(slider.min)*3.6,0)} km/h`;$('slider-max').textContent=`${number(Number(slider.max)*3.6,0)} km/h`;}
+  else {slider.min=0;slider.max=(s.range==='cosmic'||active===4)?C:p.everydayMax;$('slider-min').textContent='0';$('slider-max').textContent=(s.range==='cosmic'||active===4)?'c · locked for mass':`${number(p.everydayMax*3.6,0)} km/h`;}
+  slider.step='any';slider.value=s.speed;slider.setAttribute('aria-label',parts[active].object.toLowerCase());
+  slider.setAttribute('aria-valuetext',`${number(s.speed,3)} metres per second, ${number(s.speed/C*100,8)} percent of c`);
+  rangeFill(slider);
+  $('orbit-controls').hidden=active!==1;$('orbit-mode').value=s.orbitMode;$('altitude').value=s.altitude;$('altitude').disabled=s.orbitMode==='artificial';rangeFill($('altitude'));
+  $('altitude-readout').textContent=`${number(s.altitude,1)} km`;
+  $('orbit-status').textContent=s.orbitMode==='circular'?`Circular period: ${number(orbitalPeriod(s.altitude)/60,2)} min. Speed and altitude are linked.`:'Artificial straight flyby. This is not a freely orbiting satellite at the selected altitude.';
+  $('orbit-status').style.color=s.orbitMode==='circular'?'var(--teal)':'var(--gold)';
+  $('range-notice').textContent=s.massless?'Fictional transformation complete. The beam propagates at c in vacuum; it has no rest frame.':active===1&&circular?'Velocity changes automatically select the matching circular-orbit altitude. Other presets switch to artificial mode.':active===4?'Theoretical boundary: c = 299,792,458 m/s. Massive speeds stop strictly below c.':s.speed>p.everydayMax?'Relativistic thought experiment. This speed is not physically achievable for this everyday vehicle.':s.range==='cosmic'?'Large range: ordinary speeds sit very close to zero. Use a preset or switch to the everyday range.':'Everyday speeds: expect nearly synchronized clock hands and very small numerical differences.';
+  $('scene-scale').textContent=active===0?'Spatial scale: 0.5 light-second mirror gap · equal x/y units':active===1&&circular?'Orbit to scale in radius · same selected simulation time':active===2?(s.range==='cosmic'?'Spatial scale: 6 light-seconds · repeating flight track':'Spatial scale: 8,000 km · repeating flight track'):active===3?(s.range==='cosmic'?'Spatial scale: 6 light-seconds · repeating road track':'Spatial scale: 200 km · repeating road track'):'Spatial scale: 6 light-seconds · repeating track';
+  if(reduced)$('scene-scale').textContent+=' · motion reduced';
+  $('motion-toggle').textContent=reduced?'Enable motion':'Reduce motion';$('motion-toggle').setAttribute('aria-pressed',String(reduced));
+}
+function setSpeed(speed,{preset=false,boundary=false}={}) {
+  flush(); const s=states[active];if(s.massless)return;
+  if(!Number.isFinite(speed))return;
+  const hitLimit=speed>=MAX_SPEED;
+  s.speed=Math.min(MAX_SPEED,Math.max(0,speed));s.trail=[];
+  if(active===1&&preset){s.orbitMode='artificial';notify('Artificial velocity selected. The satellite is shown on a straight flyby, not a circular orbit.');}
+  if(active===1&&s.orbitMode==='circular'){s.altitude=Math.min(100000,Math.max(160,circularAltitude(s.speed)));s.speed=circularSpeed(s.altitude);}
+  if(active!==4&&s.speed>parts[active].everydayMax)s.range='cosmic';
+  if(active===4&&(boundary||hitLimit)){s.reachedBoundary=true;notify('Boundary locked: a massive spacecraft cannot reach c.');if(!$('permission-dialog').open)$('permission-dialog').showModal();}
+  setupSlider();renderNumbers();
+}
+function renderPart(scroll=false) {
+  const p=parts[active],s=states[active];document.body.dataset.part=active;
+  $('challenge-slider-slot').hidden=active!==4;
+  if(active===4)$('challenge-slider-slot').append($('velocity-control'));
+  else document.querySelector('.control-panel').insertBefore($('velocity-control'),$('orbit-controls'));
+  $('range-velocity-label').textContent=active===4?'SPACECRAFT VELOCITY':'VELOCITY';
+  document.querySelectorAll('.chapter').forEach(b=>{const selected=Number(b.dataset.part)===active;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  $('chapter-kicker').textContent=active===4?'FINAL EXPERIMENT / THE SPEED OF LIGHT CHALLENGE':`EXPERIMENT 0${active+1} / SPECIAL RELATIVITY`;
+  $('experiment-title').textContent=p.title;$('experiment-description').textContent=p.description;$('current-part').textContent=`0${active+1}`;
+  $('scene-label').textContent=p.label;$('frame-label').textContent=`REFERENCE: ${p.frame}`;$('velocity-label').textContent=p.object;
+  $('reference-clock-label').textContent=active===4?'EARTH-FRAME CLOCK':'REFERENCE CLOCK';$('object-clock-label').textContent=s.massless?'LIGHTLIKE PATH':'MOVING CLOCK';
+  $('proper-caption').textContent=s.massless?'Null segment · no rest frame':'Proper time · Δτ';$('simulation-note').textContent=p.note;
+  if(s.massless)$('simulation-note').textContent+=' The massive journey has ended. Zero proper time refers only to the new null segment.';
+  $('insight-number').textContent=`0${active+1} /`;$('insight-title').textContent=p.insight;$('insight-text').textContent=p.explanation;$('insight-formula').textContent=p.formula;
+  $('next-chapter').hidden=active===4;$('next-chapter').textContent=`Next: ${p.next} ↗`;$('replay').hidden=active!==4;
+  $('chapter-footer-copy').textContent=active===4?'The universe has a final say.':'The same physics. A different scale.';
+  $('time-scale').value=s.scale;$('play-toggle').innerHTML=s.running?'Ⅱ <span>Pause</span>':'▶ <span>Resume</span>';$('play-toggle').setAttribute('aria-pressed',String(s.running));
+  document.querySelectorAll('.mass-metric').forEach(el=>el.hidden=active!==4);
+  $('final-result').hidden=active!==4||!s.massless;
+  updatePresets();setupSlider();renderNumbers();
+  if(scroll){$('lab').scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});}
+}
+function renderNumbers() {
+  const s=states[active],massless=s.massless,f=massless?null:relativity(s.speed),speed=s.speed;
+  $('reference-time').textContent=clockTime(s.clock.reference);
+  $('object-time').textContent=massless?'0 s · null path':clockTime(s.clock.proper);
+  $('reference-dial').style.setProperty('--angle',`${s.clock.reference%60*6}deg`);
+  $('object-dial').hidden=massless;$('object-dial').style.setProperty('--angle',`${s.clock.proper%60*6}deg`);
+  const cosmic=s.range==='cosmic'||active===4;
+  $('speed-main').textContent=active===4?number(speed,3):cosmic?precise(speed/C*100):number(speed*3.6,2);
+  $('speed-unit').textContent=active===4?'m/s':cosmic?'% of c':'km/h';
+  $('speed-conversions').textContent=active===4?`${number(speed/1000,6)} km/s · ${number(speed/C*100,8)}% of c · ${number(speed*3.6,3)} km/h`:`${number(speed,6)} m/s · ${number(speed*3.6,3)} km/h`;
+  $('beta-metric').textContent=`${precise(speed/C*100)}% of c`;
+  $('gamma-metric').textContent=massless?'Undefined · no rest frame':gammaText(f);
+  $('rate-metric').textContent=massless?'Not defined for light':rateText(f);
+  $('mass-metric').textContent=massless?'0 kg':'1,000 kg';
+  $('energy-metric').textContent=massless?'Different null-path model':f.gammaExcess===0?'0 J':`${scientific(f.gammaExcess*1000*C*C,3)} J`;
+  $('difference-label').textContent=massless?'PROPER TIME ALONG THIS LIGHTLIKE PATH':'ACCUMULATED TIME DIFFERENCE';
+  $('time-difference').textContent=massless?'ZERO':timeAmount(s.clock.lag);
+  $('slower-label').textContent=massless?'A mathematical null interval, not a photon’s subjective clock.':f.deficit===0?'Same rate at rest in this frame.':`${precise(f.deficit*100)}% slower than the reference clock.`;
+  $('daily-difference').textContent=massless?'Zero proper time along the null segment':`${timeAmount(86400*f.deficit)} behind`;
+  $('history-note').textContent=massless?'The original massive history is not reset or relabelled as zero.':'Live total integrates every speed you select.';
+  $('limit-warning').hidden=active!==4||massless||!(s.speed>=.99*C||s.reachedBoundary);
+  document.querySelectorAll('#presets button').forEach(b=>{const match=Math.abs(Number(b.dataset.speed)-speed)<Math.max(.0001,speed*1e-12);b.classList.toggle('active',match);b.setAttribute('aria-pressed',String(match));});
+}
+
+document.querySelectorAll('.chapter').forEach(b=>b.addEventListener('click',()=>{flush();active=Number(b.dataset.part);renderPart();}));
+$('next-chapter').addEventListener('click',()=>{flush();active=Math.min(4,active+1);renderPart(true);});
+$('velocity').addEventListener('input',()=>{const s=states[active],value=Number($('velocity').value);setSpeed(value,{boundary:active===4&&value>=MAX_SPEED});});
+$('speed-range').addEventListener('change',()=>{flush();const s=states[active];s.range=$('speed-range').value;if(s.range==='everyday'&&s.speed>parts[active].everydayMax){s.speed=parts[active].everydayMax;notify('Everyday range selected. Velocity set to the top of this range.');}s.trail=[];setupSlider();renderNumbers();});
+$('orbit-mode').addEventListener('change',()=>{flush();const s=states[active];s.orbitMode=$('orbit-mode').value;if(s.orbitMode==='circular')s.speed=circularSpeed(s.altitude);s.trail=[];setupSlider();renderNumbers();});
+function setAltitude(altitude) {flush();const s=states[1];s.altitude=altitude;s.orbitMode='circular';s.speed=circularSpeed(altitude);s.trail=[];setupSlider();updatePresets();renderNumbers();}
+$('altitude').addEventListener('input',()=>setAltitude(Number($('altitude').value)));
+document.querySelectorAll('[data-altitude]').forEach(b=>b.addEventListener('click',()=>setAltitude(Number(b.dataset.altitude))));
+$('play-toggle').addEventListener('click',()=>{flush();states[active].running=!states[active].running;renderPart();});
+$('reset-clock').addEventListener('click',()=>{flush();const s=states[active];s.clock=newClock();s.distance=0;s.angle=0;s.trail=[];renderNumbers();notify('This experiment’s clocks have been reset.');});
+$('time-scale').addEventListener('change',()=>{flush();states[active].scale=Number($('time-scale').value);setupSlider();});
+$('motion-toggle').addEventListener('click',()=>{reduced=!reduced;setupSlider();notify(reduced?'Scene motion reduced. Numerical clock calculations continue.':'Scene motion enabled.');});
+for(const id of ['about-open','about-footer'])$(id).addEventListener('click',()=>$('about-dialog').showModal());
+document.querySelectorAll('.dialog-close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const rect=d.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close();}}));
+$('permission-open').addEventListener('click',()=>$('permission-dialog').showModal());
+$('keep-mass').addEventListener('click',()=>{$('permission-dialog').close();states[4].reachedBoundary=true;notify('Mass retained. You can approach c, but your spacecraft remains strictly below it.');renderNumbers();});
+$('go-massless').addEventListener('click',()=>{
+  flush();const s=states[4];s.massless=true;s.speed=C;s.range='cosmic';s.distance=0;s.trail=[];
+  $('permission-dialog').close();renderPart();notify('Fictional transformation: spacecraft replaced by a massless beam. No photon rest frame is assigned.');
+});
+$('replay').addEventListener('click',()=>{flush();states=parts.map(makeState);active=0;previous=performance.now();renderPart(true);notify('All five experiments reset. Your journey starts again.');});
+document.addEventListener('visibilitychange',()=>{previous=performance.now();});
+
+// Canvas scenes share actual integrated displacement and the same simulation time as the clocks.
+let W=1,H=1,DPR=1;
+function resize() {const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;DPR=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);}
+new ResizeObserver(resize).observe(canvas);
+function line(x1,y1,x2,y2,color,width=1,dash=[]) {ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function text(t,x,y,color='#a4bcb0',size=9,align='left') {ctx.font=`${size}px "Space Grotesk", Arial, sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(t,x,y);ctx.textAlign='left';}
+function circle(x,y,r,fill,stroke=null) {ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
+function roundRect(x,y,w,h,r,fill,stroke=null){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
+function stars(t=0) {
+  const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,active===4?'#12172b':'#0f1e22');grad.addColorStop(1,'#13271f');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<95;i++){const x=((Math.sin(i*133.7)*.5+.5)*W),y=(Math.cos(i*71.3)*.5+.5)*H;circle(x,y,i%7===0?1.1:.5,`rgba(199,222,210,${.13+(i%5)*.06})`);}
+  if(active===4){const g=ctx.createRadialGradient(W*.7,H*.4,0,W*.7,H*.4,W*.5);g.addColorStop(0,'#8576be17');g.addColorStop(1,'#8576be00');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+}
+function earth(cx,cy,r) {
+  ctx.save();circle(cx,cy,r,'#24464a','#628780');ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+  ctx.fillStyle='#6a8c70';ctx.beginPath();ctx.moveTo(cx-r*.85,cy-r*.5);ctx.bezierCurveTo(cx-r*.1,cy-r*1.1,cx+r*.1,cy-r*.2,cx-r*.2,cy+r*.05);ctx.bezierCurveTo(cx-r*.4,cy+r*.3,cx-r*.2,cy+r*.9,cx-r*.6,cy+r*.6);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(cx+r*.05,cy-r*.7);ctx.bezierCurveTo(cx+r*1.2,cy-r*.7,cx+r*1.1,cy+r*.1,cx+r*.3,cy+r*.1);ctx.lineTo(cx+r*.1,cy+r*.65);ctx.lineTo(cx-r*.03,cy+r*.2);ctx.closePath();ctx.fill();
+  for(let i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(cx,cy+i*r*.3,r*Math.sqrt(1-(i*.3)**2),r*.12,0,0,Math.PI*2);ctx.strokeStyle='#9bc2b414';ctx.stroke();}
+  const shade=ctx.createLinearGradient(cx-r,cy,cx+r,cy);shade.addColorStop(0,'#00000000');shade.addColorStop(.45,'#00000010');shade.addColorStop(1,'#000000b0');ctx.fillStyle=shade;ctx.fillRect(cx-r,cy-r,2*r,2*r);ctx.restore();circle(cx,cy,r+3,null,'#8ad8c522');
+}
+function satellite(x,y,scale=1,angle=0) {ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);roundRect(-11,-9,22,18,2,'#cedacc','#e4f0de');roundRect(-42,-11,27,22,1,'#2d6467','#71b5b4');roundRect(15,-11,27,22,1,'#2d6467','#71b5b4');for(let i=0;i<3;i++){line(-36+i*8,-10,-36+i*8,10,'#739b9666');line(20+i*8,-10,20+i*8,10,'#739b9666');}line(0,-9,0,-18,'#aebfa9');circle(0,-20,2,'#d7f5a5');ctx.restore();}
+function spacecraft(x,y,scale=1,beta=0) {ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);if(beta>0){const flame=ctx.createLinearGradient(-65,0,-20,0);flame.addColorStop(0,'#d7f5a500');flame.addColorStop(1,'#c8f5b0');ctx.fillStyle=flame;ctx.beginPath();ctx.moveTo(-23,-6);ctx.lineTo(-25-45*beta,0);ctx.lineTo(-23,6);ctx.closePath();ctx.fill();}ctx.beginPath();ctx.moveTo(42,0);ctx.lineTo(8,-12);ctx.lineTo(-25,-10);ctx.lineTo(-15,0);ctx.lineTo(-25,10);ctx.lineTo(8,12);ctx.closePath();ctx.fillStyle='#d7e1d1';ctx.fill();ctx.strokeStyle='#f0f5e8';ctx.stroke();ctx.beginPath();ctx.moveTo(-1,-9);ctx.lineTo(-12,-28);ctx.lineTo(-19,-27);ctx.lineTo(-15,-7);ctx.fillStyle='#7da998';ctx.fill();ctx.beginPath();ctx.moveTo(-1,9);ctx.lineTo(-12,28);ctx.lineTo(-19,27);ctx.lineTo(-15,7);ctx.fill();roundRect(12,-4,12,8,3,'#5d928c');line(-5,0,6,0,'#7e9c91');ctx.restore();}
+function aircraft(x,y,fighter=false) {ctx.save();ctx.translate(x,y);ctx.scale(W<550?.7:1, W<550?.7:1);ctx.beginPath();ctx.moveTo(48,0);ctx.bezierCurveTo(32,-9,-23,-7,-40,-5);ctx.lineTo(-49,-17);ctx.lineTo(-57,-17);ctx.lineTo(-52,2);ctx.lineTo(-38,7);ctx.lineTo(31,6);ctx.closePath();ctx.fillStyle=fighter?'#99b6ad':'#d9e5d4';ctx.fill();ctx.beginPath();ctx.moveTo(8,-3);ctx.lineTo(-17,-29);ctx.lineTo(-27,-29);ctx.lineTo(-15,0);ctx.lineTo(-25,25);ctx.lineTo(-13,25);ctx.lineTo(10,4);ctx.closePath();ctx.fillStyle='#8eb5a5';ctx.fill();for(let i=-30;i<31;i+=8)roundRect(i,-3,3,3,1,'#4e817c');ctx.restore();}
+function car(x,y) {ctx.save();ctx.translate(x,y);ctx.scale(W<550?.8:1,W<550?.8:1);ctx.beginPath();ctx.moveTo(-45,10);ctx.lineTo(-42,-4);ctx.lineTo(-27,-8);ctx.lineTo(-13,-24);ctx.lineTo(13,-24);ctx.lineTo(29,-8);ctx.lineTo(43,-3);ctx.lineTo(47,10);ctx.closePath();ctx.fillStyle='#d0ec9d';ctx.fill();ctx.beginPath();ctx.moveTo(-21,-8);ctx.lineTo(-10,-20);ctx.lineTo(10,-20);ctx.lineTo(22,-8);ctx.closePath();ctx.fillStyle='#35554a';ctx.fill();line(1,-20,1,-8,'#acc283');for(const wheel of [-27,28]){circle(wheel,10,10,'#121d1b','#89a482');circle(wheel,10,4,'#879a84');}roundRect(38,-2,7,4,1,'#f3efc2');ctx.restore();}
+
+function drawLightClock(s) {
+  const groundY=H*.52, topY=H*.24, bottomY=H*.73, height=bottomY-topY;
+  const left=65,right=W-65,span=right-left;
+  const x=reduced?W*.63:left+((s.distance/C*(height/.5)+span*.55)%span);
+  for(let i=0;i<=6;i++)line(left+i*span/6,65,left+i*span/6,H-48,'#93b2a00e');
+  line(left,groundY,right,groundY,'#75958a22',1,[4,6]);
+  const referenceX=Math.min(W*.22,120), referencePhase=reduced?0:(s.clock.reference*2)%2;
+  const movingPhase=reduced?0:(s.clock.proper*2)%2;
+  const refY=bottomY-height*(referencePhase<=1?referencePhase:2-referencePhase),movingY=bottomY-height*(movingPhase<=1?movingPhase:2-movingPhase);
+  // Each half-bounce is 0.5 seconds of proper time, with mirrors 0.5 light-seconds apart.
+  for(const [cx,py,color,moving] of [[referenceX,refY,'#81cfc6',false],[x,movingY,'#d7f5a5',true]]){
+    roundRect(cx-30,topY-8,60,height+16,7,moving?'#d7f5a50c':'#7ddbd10a',moving?'#d7f5a52a':'#7ddbd12a');
+    line(cx-22,topY,cx+22,topY,color,3);line(cx-22,bottomY,cx+22,bottomY,color,3);line(cx,topY,cx,bottomY,color+'35',1,[2,4]);
+    ctx.shadowColor=color;ctx.shadowBlur=12;circle(cx,py,3.5,color);ctx.shadowBlur=0;
+    text(moving?'MOVING CLOCK':'LAB CLOCK',cx,bottomY+27,color,7,'center');
+  }
+  if(!reduced){
+    if(s.lastTrailX!==null&&Math.abs(x-s.lastTrailX)>span*.4)s.trail=[];
+    const last=s.trail[s.trail.length-1];if(!last||Math.hypot(last[0]-x,last[1]-movingY)>1)s.trail.push([x,movingY]);
+    s.lastTrailX=x;if(s.trail.length>180)s.trail.shift();
+    if(s.trail.length>1){ctx.beginPath();ctx.strokeStyle='#d7f5a56a';ctx.lineWidth=1;ctx.moveTo(...s.trail[0]);s.trail.forEach(p=>ctx.lineTo(...p));ctx.stroke();}
+  }
+  satellite(x,topY-26,.4);
+  text('c',referenceX+10,groundY,'#7ddbd1',13);text(`v = ${precise(s.speed/C*100)}% c`,W-30,65,'#d7f5a5',9,'right');
+  line(x+36,groundY,x+36+Math.min(s.speed/C*50,50),groundY,'#d7f5a5',1.5);
+  text('0.5 light-second mirror gap',20,H-43,'#7e9a8c',7);
+}
+function drawOrbit(s) {
+  if(s.orbitMode==='artificial'){
+    earth(W*.23,H*.66,Math.min(55,W*.12));const x=reduced?W*.65:50+(s.distance/(6*C)%1)*(W-100);
+    line(30,H*.36,W-30,H*.36,'#d7f5a535',1,[4,5]);satellite(x,H*.36,W<550?.65:.9);
+    text('ARTIFICIAL STRAIGHT FLYBY',W/2,H*.79,'#f2c77c',9,'center');text('No free circular orbit is implied.',W/2,H*.85,'#9cb0a0',8,'center');return;
+  }
+  const cx=W*.5,cy=H*.51,rOrbit=Math.min(H*.31,W*.34),rEarth=rOrbit*EARTH_RADIUS/(EARTH_RADIUS+s.altitude*1000),angle=reduced?-.7:s.angle-.7;
+  circle(cx,cy,rOrbit,null,'#99b7a94a');circle(cx,cy,rOrbit*1.11,null,'#99b7a90b');line(cx-rOrbit-20,cy,cx+rOrbit+20,cy,'#a9c5b312',1,[2,5]);
+  earth(cx,cy,rEarth);const x=cx+rOrbit*Math.cos(angle),y=cy+rOrbit*Math.sin(angle);
+  line(cx,cy,x,y,'#c8d8b72a',1,[2,5]);satellite(x,y,W<550?.55:.7,angle+Math.PI/2);
+  text(`h = ${number(s.altitude,1)} km`,22,68,'#c7ddb8',9);text(`T = ${number(orbitalPeriod(s.altitude)/60,2)} min`,W-22,68,'#c7ddb8',9,'right');text('EARTH',cx,cy+rEarth+18,'#91b1a1',8,'center');
+}
+function drawFlight(s) {
+  const cosmic=s.range==='cosmic',worldWidth=cosmic?6*C:8000000,x=reduced?W*.58:55+(s.distance/worldWidth%1)*(W-110),y=H*.45;
+  ctx.fillStyle='#8ebf9c07';ctx.beginPath();ctx.ellipse(W*.5,H*1.8,W*1.4,H*1.04,0,0,Math.PI*2);ctx.fill();
+  for(let i=0;i<4;i++){const cx=W*(.15+i*.25),cy=H*(.25+(i%2)*.27);ctx.fillStyle='#b6d2ba08';ctx.beginPath();ctx.ellipse(cx,cy,47,7,0,0,Math.PI*2);ctx.fill();}
+  line(35,y,W-35,y,'#91b7a22b',1,[3,7]);aircraft(x,y,s.speed>400);
+  text(s.speed>parts[2].everydayMax?'FICTIONAL RELATIVISTIC FLIGHT':s.speed>=2000/3.6?'FIGHTER AIRCRAFT':'COMMERCIAL AIRCRAFT',W/2,H*.76,'#c7ddb8',9,'center');
+  text('Same speed effect. No gravity or rotation included.',W/2,H*.82,'#7e9a8c',8,'center');
+}
+function drawRoad(s) {
+  const cosmic=s.range==='cosmic',worldWidth=cosmic?6*C:200000,x=reduced?W*.55:55+(s.distance/worldWidth%1)*(W-110),y=H*.6;
+  ctx.fillStyle='#1d3129';ctx.beginPath();ctx.moveTo(0,H*.55);for(let i=0;i<=10;i++)ctx.lineTo(i*W/10,H*(.48+.05*Math.sin(i*2)));ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+  for(let i=0;i<8;i++){const tx=(i+.5)*W/8;line(tx,H*.54,tx,H*.45,'#314c39',3);ctx.fillStyle='#304e3a';ctx.beginPath();ctx.moveTo(tx,H*.36);ctx.lineTo(tx-12,H*.49);ctx.lineTo(tx+12,H*.49);ctx.closePath();ctx.fill();}
+  ctx.fillStyle='#17211f';ctx.fillRect(0,y+12,W,55);line(0,y+13,W,y+13,'#7f9a7050');line(0,y+58,W,y+58,'#7f9a7050');line(0,y+39,W,y+39,'#b4c49d44',2,[20,20]);car(x,y+10);
+  text(s.speed>parts[3].everydayMax?'FICTIONAL RELATIVISTIC DRIVE':'THE ORDINARY. THE EXTRAORDINARY.',W/2,H*.83,'#a9c998',9,'center');
+}
+function drawChallenge(s) {
+  const x=reduced?W*.58:60+(s.distance/(6*C)%1)*(W-120),y=H*.47;
+  earth(59,H*.74,W<550?20:28);text('EARTH FRAME',59,H*.74+(W<550?35:43),'#809d95',7,'center');
+  line(28,y,W-28,y,'#b0bfca20',1,[3,7]);
+  // Speed is integrated in metres; a 6-light-second track is used at every massive beta.
+  if(s.massless){
+    const g=ctx.createLinearGradient(Math.max(0,x-140),y,x,y);g.addColorStop(0,'#d7f5a500');g.addColorStop(1,'#efffd2');ctx.strokeStyle=g;ctx.lineWidth=3;ctx.shadowColor='#d7f5a5';ctx.shadowBlur=22;ctx.beginPath();ctx.moveTo(Math.max(0,x-140),y);ctx.lineTo(x,y);ctx.stroke();circle(x,y,4,'#f4ffe0');ctx.shadowBlur=0;
+    text('NULL WORLDLINE',W/2,H*.72,'#d7f5a5',13,'center');text('Δτ = 0 · NO REST FRAME',W/2,H*.79,'#a0b79b',9,'center');
+  }else{
+    spacecraft(x,y,W<550?.65:.95,s.speed/C);
+    const f=relativity(s.speed);text(`${number(s.speed/C*100,6)}% c`,W/2,H*.74,'#d7f5a5',18,'center');text(`ONBOARD RATE: ${rateText(f)} × EARTH-FRAME RATE`,W/2,H*.81,'#a2b5a7',8,'center');
+    if(s.speed>=C*.99){roundRect(W*.5-81,61,162,22,3,'#f2c77c12','#f2c77c44');text('UNIVERSAL LIMIT AHEAD',W*.5,76,'#f2c77c',8,'center');}
+  }
+  // A worldline inset shows why the lightlike limit is a distinct path.
+  const ix=W-86,iy=H-55;line(ix-30,iy,ix+28,iy,'#b1c7b044');line(ix-30,iy,ix-30,iy-52,'#b1c7b044');line(ix-30,iy,ix+20,iy-50,'#a1bda04a',1,[3,3]);line(ix-30,iy,ix-30+(s.speed/C)*50,iy-50,'#d7f5a5',1.5);text('ct',ix-39,iy-51,'#8a9f91',7);text('x',ix+31,iy+3,'#8a9f91',7);
+}
+function draw() {if(W<2||H<2)return;ctx.clearRect(0,0,W,H);stars();const s=states[active];if(active===0)drawLightClock(s);else if(active===1)drawOrbit(s);else if(active===2)drawFlight(s);else if(active===3)drawRoad(s);else drawChallenge(s);}
+function frame(now) {flush(now);if(now-lastPaint>45){renderNumbers();draw();lastPaint=now;}requestAnimationFrame(frame);}
+renderPart();resize();requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101816">
+  <meta name="description" content="An interactive journey through time dilation: from light clocks and satellites to daily travel and the speed of light.">
+  <title>Relativity — A Matter of Time</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='20' fill='%23101816'/%3E%3Cpath d='M17 60L40 15L63 60M26 43H54' fill='none' stroke='%23d7f5a5' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Relativity home"><span class="brand-symbol">↗</span> RELATIVITY<span class="brand-sub">AN INTERACTIVE FIELD GUIDE</span></a>
+    <span class="header-note"><span class="status-dot"></span> THE UNIVERSE KEEPS ITS OWN TIME</span>
+    <button class="text-button" id="about-open">The physics <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy"><div class="eyebrow">FIVE EXPERIMENTS. ONE EXTRAORDINARY IDEA.</div>
+        <h1 id="page-title">Time is a matter<br>of <em>perspective.</em></h1>
+        <p>Speed up. Watch the clocks drift apart.<br>Discover what happens when you chase light.</p>
+      </div>
+      <div class="intro-aside"><div class="formula-mark">Δτ = Δt <span>√(1 − v²/c²)</span></div><p>The faster you travel through space,<br>the less time you accumulate.</p><a href="#lab" class="jump-link">ENTER THE LAB <span>↓</span></a></div>
+    </section>
+
+    <section class="laboratory" id="lab" aria-label="Relativity laboratory">
+      <nav class="chapters" aria-label="Experiments">
+        <button class="chapter active" data-part="0" aria-current="step"><span>01</span><b>The light clock</b><small>WHERE IT BEGINS</small></button>
+        <button class="chapter" data-part="1"><span>02</span><b>Life in orbit</b><small>ABOVE THE EARTH</small></button>
+        <button class="chapter" data-part="2"><span>03</span><b>Time in flight</b><small>THROUGH THE SKY</small></button>
+        <button class="chapter" data-part="3"><span>04</span><b>The daily drive</b><small>ON YOUR DOORSTEP</small></button>
+        <button class="chapter finale-tab" data-part="4"><span>✧</span><b>Chasing light</b><small>THE FINAL CHALLENGE</small></button>
+      </nav>
+
+      <div class="experiment-heading"><div><div class="eyebrow" id="chapter-kicker">EXPERIMENT 01 / SPECIAL RELATIVITY</div><h2 id="experiment-title">One light beam. Two different clocks.</h2></div><div class="experiment-count"><span id="current-part">01</span> / 05</div></div>
+      <p class="experiment-description" id="experiment-description"></p>
+
+      <div class="experiment-grid">
+        <div class="visual-column">
+          <div class="viewport" id="viewport">
+            <div class="viewport-bar"><span><span class="status-dot"></span> <span id="scene-label">LIGHT-CLOCK OBSERVATORY</span></span><span id="frame-label">REFERENCE: LAB FRAME</span></div>
+            <canvas id="scene" aria-label="Animated comparison of reference-frame and moving-object clocks" role="img"></canvas>
+            <div class="scene-bottom"><span id="scene-scale"></span><button id="motion-toggle" class="scene-button" aria-pressed="false">Reduce motion</button></div>
+          </div>
+
+          <div id="challenge-slider-slot" hidden></div>
+          <div class="clock-comparison" aria-label="Live clock comparison">
+            <div class="clock-block"><div class="clock-dial" id="reference-dial"><i></i></div><div><label id="reference-clock-label">REFERENCE CLOCK</label><output id="reference-time">00:00:00.000</output><small>Coordinate time · Δt</small></div></div>
+            <div class="clock-separator">/</div>
+            <div class="clock-block moving-clock"><div class="clock-dial" id="object-dial"><i></i></div><div><label id="object-clock-label">MOVING CLOCK</label><output id="object-time">00:00:00.000</output><small id="proper-caption">Proper time · Δτ</small></div></div>
+          </div>
+          <div class="transport"><button class="play-button" id="play-toggle" aria-pressed="true">Ⅱ <span>Pause</span></button><button class="reset-button" id="reset-clock" title="Reset this experiment’s clocks">↺ <span>Reset clocks</span></button><label>TIME SCALE <select id="time-scale" aria-label="Simulation time scale"><option value="1">1 second / second</option><option value="60">1 minute / second</option><option value="3600">1 hour / second</option><option value="86400">1 day / second</option></select></label></div>
+          <p class="simulation-note" id="simulation-note"></p>
+        </div>
+
+        <aside class="control-panel" aria-label="Velocity controls">
+          <div class="panel-top"><span class="eyebrow" id="velocity-label">SATELLITE VELOCITY</span><span class="live-label">● LIVE</span></div>
+          <div class="velocity-readout"><output id="speed-main">50</output><span id="speed-unit">% of c</span></div>
+          <div class="velocity-conversions" id="speed-conversions"></div>
+          <div id="velocity-control">
+          <div class="range-heading"><label for="velocity" id="range-velocity-label">VELOCITY</label><select id="speed-range" aria-label="Velocity slider range"><option value="cosmic">Relativistic range</option><option value="everyday">Everyday range</option></select></div>
+          <input type="range" id="velocity" min="0" max="299792458" step="any" value="149896229" aria-label="Satellite velocity">
+          <div class="range-ticks"><span id="slider-min">0</span><span id="slider-max">c · locked boundary</span></div>
+          </div>
+          <div id="orbit-controls" hidden>
+            <label class="field-label" for="orbit-mode">ORBIT MODEL</label><select id="orbit-mode"><option value="circular">Valid circular orbit</option><option value="artificial">Artificial velocity · thought experiment</option></select>
+            <div class="altitude-heading"><label for="altitude">ALTITUDE</label><output id="altitude-readout">400 km</output></div><input type="range" id="altitude" min="160" max="100000" step="1" value="400">
+            <div class="orbit-presets"><button data-altitude="400">ISS altitude</button><button data-altitude="20200">GPS altitude</button><button data-altitude="35786">Geostationary altitude</button></div><p class="orbit-status" id="orbit-status"></p>
+          </div>
+          <div class="presets" id="presets" aria-label="Speed presets"></div>
+          <p class="range-notice" id="range-notice"></p>
+          <div class="metric-list">
+            <div><span>Speed of light</span><output id="beta-metric"></output></div>
+            <div><span>Lorentz factor <i>γ</i></span><output id="gamma-metric"></output></div>
+            <div><span>Clock rate <i>1/γ</i></span><output id="rate-metric"></output></div>
+            <div class="mass-metric" hidden><span>Rest mass</span><output id="mass-metric">1,000 kg</output></div>
+            <div class="mass-metric" hidden><span>Kinetic energy</span><output id="energy-metric"></output></div>
+          </div>
+          <div class="difference-box"><label id="difference-label">ACCUMULATED TIME DIFFERENCE</label><output id="time-difference"></output><p id="slower-label"></p></div>
+          <div class="forecast"><span>IF HELD FOR ONE REFERENCE DAY</span><output id="daily-difference"></output><small id="history-note">Live total integrates every speed you select.</small></div>
+        </aside>
+      </div>
+
+      <div class="limit-warning" id="limit-warning" hidden><span>!</span><div><strong>WARNING: THE SPEED OF LIGHT IS THE UNIVERSAL SPEED LIMIT.</strong><p>A spacecraft with nonzero rest mass can approach c, but cannot reach it. The energy required grows without bound.</p></div><button class="accent-button" id="permission-open">Test the final boundary ↗</button></div>
+
+      <section class="final-result" id="final-result" hidden aria-label="Massless limit result">
+        <div class="eyebrow">THE MASSLESS LIMIT / A FICTIONAL EDUCATIONAL TRANSFORMATION</div><h3>The clock gives way<br>to a <em>null worldline.</em></h3>
+        <div class="result-stats"><div><label>SPEED</label><b>299,792,458 <small>m/s</small></b></div><div><label>REST MASS</label><b>0 <small>kg</small></b></div><div><label>VELOCITY</label><b>100% <small>of c</small></b></div><div><label>PROPER TIME ALONG A LIGHTLIKE PATH</label><b>ZERO</b></div></div>
+        <p>“A photon travels at the speed of light. Along a lightlike path, the proper time interval is zero. However, a photon does not have a valid rest frame, so it is incorrect to say that a photon experiences time from its own perspective.”</p>
+        <div class="worldline-grid"><div><b>Massive spacecraft</b><span>Cannot reach c. Their timelike paths accumulate proper time.</span></div><div><b>Massless particles</b><span>Travel at c in vacuum. Light follows a null worldline with zero proper time.</span></div></div>
+        <p class="closing-message">You can approach the speed of light. You can never reach it with mass. And for light, the journey has zero proper time.</p>
+      </section>
+
+      <div class="insight-row"><div class="insight-number" id="insight-number">01 /</div><div class="insight-copy"><h3 id="insight-title"></h3><p id="insight-text"></p></div><div class="insight-formula" id="insight-formula"></div></div>
+      <div class="chapter-footer"><span id="chapter-footer-copy">The same physics. A different scale.</span><button class="accent-button" id="next-chapter">Next: Life in orbit <span>↗</span></button><button class="accent-button" id="replay" hidden>REPLAY THE ENTIRE RELATIVITY EXPERIENCE ↺</button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span class="brand-footer">RELATIVITY <span>/ A MATTER OF TIME</span></span><span>c = 299,792,458 m/s · ALWAYS IN VACUUM</span><button class="text-button" id="about-footer">Model & sources ↗</button></footer>
+
+  <dialog id="permission-dialog"><button class="dialog-close" aria-label="Close permission experiment">×</button><div class="eyebrow">THE FINAL BOUNDARY</div><div class="dialog-symbol">c</div><h2>Do you want to reduce the spacecraft's rest mass to ZERO?</h2><p class="fiction-warning">This is a hypothetical transformation, not a physically possible way to turn a spacecraft into a photon.</p><p>Choosing YES replaces the spacecraft with an idealized massless beam. It does not create a photon rest frame or an onboard photon clock.</p><div class="dialog-actions"><button id="keep-mass">NO — Keep the spacecraft massive</button><button class="accent-button" id="go-massless">YES — Explore the massless limit</button></div></dialog>
+
+  <dialog id="about-dialog"><button class="dialog-close" aria-label="Close physics notes">×</button><div class="eyebrow">UNDER THE HOOD</div><h2>A precise model.<br>A simplified universe.</h2><p>All clock comparisons use special relativity relative to the named laboratory frame: γ = 1/√(1 − v²/c²), dτ = dt/γ. When you change speed, proper time is integrated over the speed history. Changing a slider does not rewrite the past.</p><p>For tiny speeds, the time deficit is evaluated as β²/(1 + √(1 − β²)) to avoid cancellation. Near c, √((1 − β)(1 + β)) stays stable. Massive speed is capped at 99.999999% of c. The photon state uses a separate null-path model; no Lorentz factor is evaluated at c.</p><p>Circular orbits use v = √(GM/r) with Earth's μ = 3.986004418 × 10¹⁴ m³/s² and mean radius 6,371 km. Gravity determines the orbit, but gravitational time dilation, Earth rotation, atmosphere, propulsion, and acceleration transients are excluded. This is not a GPS correction or a complete flight model.</p><p>Scenes are schematic, with their spatial and time scales stated. Repeating tracks wrap at the edge. Clock-hand rates and numerical results are never amplified relative to one another. At everyday speeds, the clock hands appear synchronized because the difference is truly tiny.</p><p>In the final fictional transformation, the original spacecraft history ends. The zero display applies only to the new lightlike segment, not the earlier massive journey. Light has no rest frame or subjective clock.</p><div class="source-links"><a href="https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation" target="_blank" rel="noopener">OpenStax · Time dilation ↗</a><a href="https://pwg.gsfc.nasa.gov/stargaze/Lkepl3rd.htm" target="_blank" rel="noopener">NASA · Circular orbits ↗</a></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

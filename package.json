@@ -1,0 +1,1 @@
+{"name":"relativity-a-matter-of-time","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node serve.mjs","test":"node --test tests/physics.test.mjs tests/experience.test.mjs","standalone":"node standalone.mjs"}}

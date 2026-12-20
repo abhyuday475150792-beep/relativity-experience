@@ -1,0 +1,12 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import path from 'node:path';
+const css=await readFile('dist/style.css','utf8');
+const physics=(await readFile('dist/physics.mjs','utf8')).replace(/export /g,'');
+const app=(await readFile('dist/app.mjs','utf8')).replace(/^import .*?;\r?\n/,'');
+let html=await readFile('dist/index.html','utf8');
+html=html.replace('<link rel="stylesheet" href="./style.css">',()=>`<style>${css.replace(/^@import[^\r\n]*\r?\n/,'')}</style>`);
+html=html.replace('<script type="module" src="./app.mjs"></script>',()=>`<script type="module">\n${physics}\n${app}\n</script>`);
+const destination=process.argv[2]||'START_HERE.html';
+await mkdir(path.dirname(destination),{recursive:true});
+await writeFile(destination,html);
+console.log(`Built self-contained HTML: ${destination}`);
